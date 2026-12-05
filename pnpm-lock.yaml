@@ -171,6 +171,9 @@ catalogs:
 overrides:
   vite@*: npm:@voidzero-dev/vite-plus-core@8.4.0
 
+patchedDependencies:
+  emulate@0.15.0: eede86850e11b7a12c203261fb3a3947ff30985033cedcb2ba167ed49568d49a
+
 importers:
 
   .:
@@ -179,8 +182,8 @@ importers:
         specifier: 1.4.2
         version: 1.4.2
       emulate:
-        specifier: 0.9.0
-        version: 0.9.0
+        specifier: 0.15.0
+        version: 0.15.0(patch_hash=eede86850e11b7a12c203261fb3a3947ff30985033cedcb2ba167ed49568d49a)
       node:
         specifier: runtime:26.14.0
         version: runtime:26.14.0
@@ -779,8 +782,8 @@ packages:
   dom-accessibility-api@0.5.16:
     resolution: {integrity: sha512-X7BJ2yElsnOJ30pZF4uIIDfBEVgF4XEBxL9Bxhy6dnrm5hkzqmsWHGTiHqRiITNhMyFLyAiWndIJP7Z1NTteDg==}
 
-  emulate@0.9.0:
-    resolution: {integrity: sha512-wgOFQSrjAt0NqPDnYUFyCcCwAVw01aNS3M24SZ2C5ViLQW8ECi0qIyUsW+y2uvflBD48JFqomB+jRox+ktKK/w==}
+  emulate@0.15.0:
+    resolution: {integrity: sha512-F1YZ0+TqBqWJMflSN8KHO3XmWD+qu71yyGl6XMHaBzdPTqXEulBYsur2+menvKprEs9QW6trEeXvUt6kQOXmTA==}
     hasBin: true
 
   es-module-lexer@2.3.2:
@@ -1660,7 +1663,7 @@ snapshots:
 
   dom-accessibility-api@0.5.16: {}
 
-  emulate@0.9.0:
+  emulate@0.15.0(patch_hash=eede86850e11b7a12c203261fb3a3947ff30985033cedcb2ba167ed49568d49a):
     dependencies:
       commander: 14.0.3
       picocolors: 1.1.1

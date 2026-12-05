@@ -3,3 +3,5 @@ catalog:
   vite-plus: 1.9.0
 overrides:
   vite@*: "catalog:"
+patchedDependencies:
+  emulate@0.15.0: patches/emulate@0.15.0.patch

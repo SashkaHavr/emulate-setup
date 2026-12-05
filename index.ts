@@ -3,6 +3,7 @@ import { createEmulator } from "emulate";
 console.log("Starting emulator...");
 
 const secret = process.env.EMULATE_SECRET ?? "GOCSPX-secret";
+const port = Number(process.env.EMULATE_PORT ?? 80);
 const uris: string[] = process.env.EMULATE_URIS ? JSON.parse(process.env.EMULATE_URIS) : [];
 
 const users = Array.from({ length: 20 }).map((_, i) => ({
@@ -12,7 +13,7 @@ const users = Array.from({ length: 20 }).map((_, i) => ({
 
 const google = await createEmulator({
   service: "google",
-  port: 80,
+  port,
   seed: {
     google: {
       users,
