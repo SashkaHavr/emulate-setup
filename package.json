@@ -4,16 +4,26 @@
   "type": "module",
   "scripts": {
     "clean": "git clean -xdfq 'node_modules/*' '**/node_modules/*' '**/dist/*'",
-    "compose": "(docker network create devcontainer-proxy || true) && (docker volume create devcontainer-opencode-config || true) && (docker volume create devcontainer-pnpm-store || true) && docker compose -f docker-compose.yaml up --build -d",
-    "start": "bun index.ts",
-    "format": "oxfmt",
-    "build": "bun build --target bun --outdir dist index.ts && bun run cp -r ./node_modules/emulate/dist/fonts ./dist"
+    "dev": "vpx --watch index.ts",
+    "build": "vp pack index.ts",
+    "prepare": "vp hooks enable"
   },
   "devDependencies": {
     "@types/bun": "1.4.2",
-    "emulate": "^0.9.0",
-    "oxfmt": "^0.62.0",
-    "typescript": "7.0.2"
+    "emulate": "0.9.0",
+    "vite-plus": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.11.2",
+      "onFail": "download"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "26.14.0",
+      "onFail": "download"
+    }
   },
   "patchedDependencies": {
     "emulate@0.9.0": "patches/emulate@0.9.0.patch"

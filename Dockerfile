@@ -1,12 +1,17 @@
-FROM oven/bun:1.4.2-slim AS base
+FROM ghcr.io/voidzero-dev/vite-plus:1.8.0 AS build
 WORKDIR /app
 
-FROM base AS build
 COPY . .
-RUN bun ci
-RUN bun run build
+RUN vp pm ci
+RUN vpr build
 
-FROM base
+FROM node:26.14.0-slim
+WORKDIR /app
+
+ENV NODE_ENV=production
+
 COPY --from=build /app/dist/ .
 
-CMD [ "bun", "index.js" ]
+USER node
+EXPOSE 3000
+CMD [ "node", "index.mjs" ]
