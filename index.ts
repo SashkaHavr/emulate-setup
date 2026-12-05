@@ -14,6 +14,7 @@ const users = Array.from({ length: 20 }).map((_, i) => ({
 const google = await createEmulator({
   service: "google",
   port,
+  hostname: process.env.EMULATE_HOST ?? "127.0.0.1",
   seed: {
     google: {
       users,
