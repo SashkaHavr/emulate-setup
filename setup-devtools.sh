@@ -34,7 +34,7 @@ if [ "$has_portless" = true ] && [ "$has_vpr" = true ]; then
 fi
 
 maple_port=${MAPLE_PORT:-4318}
-maple start --background --offline --host 127.0.0.1 --port "$maple_port"
+maple start --reset --background --offline --host 127.0.0.1 --port "$maple_port"
 
 if [ "$has_portless" = true ]; then
   portless alias maple "$maple_port"
