@@ -11,7 +11,7 @@ const users = Array.from({ length: 20 }).map((_, i) => ({
   name: `Test User ${i}`,
 }));
 
-const google = await createEmulator({
+const google = createEmulator({
   service: "google",
   port,
   hostname: process.env.EMULATE_HOST ?? "127.0.0.1",
@@ -29,7 +29,17 @@ const google = await createEmulator({
   },
 });
 
-process.on("SIGINT", async () => {
+let closing = false;
+
+async function shutdown() {
+  if (closing) return;
+  closing = true;
   console.log("Closing emulator...");
-  await google.close();
-});
+  const emulator = await google;
+  await emulator.close();
+}
+
+process.on("SIGINT", shutdown);
+process.on("SIGTERM", shutdown);
+
+await google;
