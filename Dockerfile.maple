@@ -1,0 +1,8 @@
+FROM ghcr.io/mapletechlabs/maple:latest
+
+# Local development only: publish port 4318 on host loopback.
+ENV MAPLE_TELEMETRY=off
+EXPOSE 4318
+
+ENTRYPOINT ["maple"]
+CMD ["start", "--offline", "--in-memory", "--host", "0.0.0.0", "--port", "4318"]
