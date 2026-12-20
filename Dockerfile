@@ -4,14 +4,15 @@ WORKDIR /app
 COPY . .
 RUN vp pm ci
 
-FROM oven/bun:1.5.0-slim AS build
+FROM oven/bun:1.5.0-alpine AS build
 WORKDIR /app
 COPY --from=deps /app/ .
 # Embed the fonts and favicon at the resolved path used by emulate under pnpm.
-RUN bun compile ./index.ts --outfile emulator \
-    --asset "$(realpath --relative-to=. node_modules/emulate/dist/fonts)"
+RUN fonts="$(realpath node_modules/emulate/dist/fonts)" && \
+    bun compile ./index.ts --outfile emulator --asset "${fonts#/app/}"
 
-FROM debian:trixie-slim
+FROM alpine:3.24
+RUN apk add --no-cache libstdc++
 WORKDIR /app
 
 ENV NODE_ENV=production
